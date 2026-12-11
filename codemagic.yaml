@@ -6,10 +6,11 @@ workflows:
     environment:
       java: 17
     scripts:
-      - name: Find Firebase files
+            - name: Auto-fix Firebase leftovers
         script: |
           grep -r "Firebase" app/src --include="*.kt" -n || echo "No Firebase found"
-      - name: Create dummy google-services.json
+          find app/src -name "*.kt" -exec sed -i '/import.*firebase/d; /import.*Firebase/d; /FirebaseApp/d; /FirebaseAI/d; /DebugAppCheck/d; /AppCheck/d' {} +
+          echo "Cleaned Firebase references"      - name: Create dummy google-services.json
         script: |
           echo '{"project_info":{"project_number":"000000000000","project_id":"dummy-project","storage_bucket":"dummy.appspot.com"},"client":[{"client_info":{"mobilesdk_app_id":"1:000000000000:android:0000000000000000","android_client_info":{"package_name":"com.example.gtamodai"}},"api_key":[{"current_key":"dummy"}],"services":{"appinvite_service":{"other_platform_oauth_client":[]}}}]}' > app/google-services.json
       - name: Build APK with Gradle 9.3.1
