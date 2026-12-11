@@ -1,0 +1,6 @@
+{
+  "name": "SA Mod AI",
+  "description": "AI-powered GTA San Andreas mod maker, texture/skin and CLEO script generator, on-device game file scanner, patcher, and backup manager.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
