@@ -17,7 +17,7 @@ import java.util.UUID
 
 private const val TAG = "SaModAiEngine"
 
-class SaModAIEngine(private val context: Context) {
+   class SaModAiEngine(private val context: Context) {
 
     suspend fun generateSkinMod(
         userPrompt: String,
