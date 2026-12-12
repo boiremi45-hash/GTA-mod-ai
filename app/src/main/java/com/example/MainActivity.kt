@@ -15,10 +15,12 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.AutoAwesome
 import androidx.compose.material.icons.filled.Dashboard
 import androidx.compose.material.icons.filled.FolderOpen
+import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material.icons.filled.Shield
 import androidx.compose.material.icons.outlined.AutoAwesome
 import androidx.compose.material.icons.outlined.Dashboard
 import androidx.compose.material.icons.outlined.FolderOpen
+import androidx.compose.material.icons.outlined.Settings
 import androidx.compose.material.icons.outlined.Shield
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -48,13 +50,13 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
-import com.example.ai.configureAppCheck
 import com.example.ui.SaModViewModel
 import com.example.ui.screens.AiForgeScreen
 import com.example.ui.screens.BackupVaultScreen
 import com.example.ui.screens.DashboardScreen
 import com.example.ui.screens.ModDetailScreen
 import com.example.ui.screens.ScannerPatcherScreen
+import com.example.ui.screens.SettingsScreen
 import com.example.ui.theme.SaModStudioTheme
 import kotlinx.coroutines.launch
 
@@ -62,6 +64,7 @@ private const val ROUTE_DASHBOARD = "dashboard"
 private const val ROUTE_FORGE = "forge"
 private const val ROUTE_SCANNER = "scanner"
 private const val ROUTE_BACKUPS = "backups"
+private const val ROUTE_SETTINGS = "settings"
 private const val ROUTE_MOD_DETAIL = "mod_detail/{modId}"
 
 private data class TopNavItem(
@@ -100,16 +103,19 @@ private val TOP_NAV_ITEMS = listOf(
         selectedIcon = Icons.Filled.Shield,
         unselectedIcon = Icons.Outlined.Shield,
         testTag = "nav_backups"
+    ),
+    TopNavItem(
+        route = ROUTE_SETTINGS,
+        label = "Settings",
+        selectedIcon = Icons.Filled.Settings,
+        unselectedIcon = Icons.Outlined.Settings,
+        testTag = "nav_settings"
     )
 )
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-
-        // Configure Firebase App Check with launch intent before any UI, ViewModels, or Firebase calls
-        configureAppCheck(this, intent)
-
         enableEdgeToEdge()
         setContent {
             SaModStudioTheme {
@@ -282,6 +288,10 @@ fun SaModStudioApp(viewModel: SaModViewModel = viewModel()) {
                             onVerifyBackup = viewModel::verifyBackup,
                             onRestoreBackup = viewModel::restoreBackup
                         )
+                    }
+
+                    composable(ROUTE_SETTINGS) {
+                        SettingsScreen()
                     }
 
                     composable(
