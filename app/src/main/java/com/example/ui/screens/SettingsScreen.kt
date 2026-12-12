@@ -9,11 +9,13 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import com.example.data.local.SettingsStore
+import kotlinx.coroutines.launch
 
 @Composable
 fun SettingsScreen() {
     val context = LocalContext.current
     val store = remember { SettingsStore(context) }
+    val scope = rememberCoroutineScope()
     val savedKey by store.openRouterKey.collectAsState(initial = "")
     var keyText by remember(savedKey) { mutableStateOf(savedKey) }
     var savedMessage by remember { mutableStateOf("") }
@@ -40,8 +42,10 @@ fun SettingsScreen() {
         )
         Button(
             onClick = {
-                store.saveOpenRouterKey(keyText.trim())
-                savedMessage = if (keyText.isBlank()) "Key cleared. Offline mode enabled." else "Key saved. Restart AI Forge to use real AI generation."
+                scope.launch {
+                    store.saveOpenRouterKey(keyText.trim())
+                    savedMessage = if (keyText.isBlank()) "Key cleared. Offline mode enabled." else "Key saved. Restart AI Forge to use real AI generation."
+                }
             },
             modifier = Modifier.fillMaxWidth()
         ) {
