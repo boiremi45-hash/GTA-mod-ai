@@ -9,9 +9,10 @@ workflows:
       - name: Auto-fix Firebase leftovers
         script: |
           rm -f app/src/main/java/com/example/ai/AppCheckHelper.kt
-          echo "Deleted AppCheckHelper only"
+          echo "Fixing Firebase words inside Text() - replace, not delete"
+          find app/src -name "*.kt" -exec perl -i -pe 's/Firebase/Offline/gi if /Text\(|text\s*=/i' {} +
           grep -r -i "firebase\|appcheck" app/src --include="*.kt" -n || echo "No Firebase found"
-          find app/src -name "*.kt" -exec perl -i -ne 'print unless /firebase/i or /appcheck/i or /AppCheckHelper/i or /configureAppCheck/i' {} +
+          find app/src -name "*.kt" -exec perl -i -ne 'print unless (/firebase/i or /appcheck/i or /AppCheckHelper/i or /configureAppCheck/i) and !/text\s*=/i' {} +
           echo "Cleaned Firebase references"
       - name: Create Firebase stub
         script: |
