@@ -460,7 +460,7 @@ fun AiForgeScreen(
                                         style = MaterialTheme.typography.titleMedium
                                     )
                                     Text(
-                                        text = "Powered by Firebase AI Logic",
+                                        text = "Powered by Offline AI Logic",
                                         style = MaterialTheme.typography.bodyMedium,
                                         color = MaterialTheme.colorScheme.onSurfaceVariant
                                     )
