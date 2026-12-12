@@ -8,13 +8,16 @@ workflows:
     scripts:
       - name: Auto-fix Firebase leftovers
         script: |
-          grep -r "Firebase" app/src --include="*.kt" -n || echo "No Firebase found"
-          find app/src -name "*.kt" -exec sed -i '/import.*firebase/d; /import.*Firebase/d; /FirebaseApp/d; /FirebaseAI/d; /DebugAppCheck/d; /AppCheck/d' {} +
+          grep -r -i "firebase\|appcheck\|firebaseai" app/src --include="*.kt" -n || echo "No Firebase found"
+          find app/src -name "*.kt" -exec sed -i '/firebase/I d; /appcheck/I d; /firebaseai/I d' {} +
           echo "Cleaned Firebase references"
       - name: Create Firebase stub
         script: |
           mkdir -p app/src/main/java/com/google/firebase
+          mkdir -p app/src/main/java/com/google/firebase/appcheck
           printf 'package com.google.firebase\nimport android.content.Context\nobject FirebaseApp {\n  @JvmStatic fun initializeApp(context: Context): FirebaseApp { return this }\n  @JvmStatic fun initializeApp(context: Context, options: Any): FirebaseApp { return this }\n}\n' > app/src/main/java/com/google/firebase/FirebaseApp.kt
+          printf 'package com.google.firebase.appcheck\nobject AppCheck {\n  @JvmStatic fun initializeAppCheck(): AppCheck { return this }\n}\nobject FirebaseAppCheck {\n  @JvmStatic fun getInstance(): FirebaseAppCheck { return this }\n}\nobject DebugAppCheckProviderFactory {\n  @JvmStatic fun getInstance(): Any { return Any() }\n}\n' > app/src/main/java/com/google/firebase/appcheck/AppCheck.kt
+          printf 'package com.google.firebase.appcheck\nobject appcheck {\n  @JvmStatic fun initialize(): Any { return Any() }\n}\n' > app/src/main/java/com/google/firebase/appcheck/AppcheckLower.kt
           echo "Stub created"
       - name: Create dummy google-services.json
         script: |
